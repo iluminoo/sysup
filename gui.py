@@ -180,7 +180,7 @@ def clear_classes(widget: Gtk.Widget, classes: list[str]) -> None:
 # --- gráficos Cairo ---------------------------------------------------------
 
 class HudBackground(Gtk.DrawingArea):
-    """Base: halftone, speed lines, '5' fantasma e slash vermelho no canto."""
+    """Base: halftone, speed lines, numeral de fundo e slash vermelho no canto."""
 
     def __init__(self) -> None:
         super().__init__(hexpand=True, vexpand=True)
@@ -214,7 +214,7 @@ class HudBackground(Gtk.DrawingArea):
                 cr.arc(x, y, 0.9, 0, 2 * math.pi)
                 cr.fill()
 
-        # "5" fantasma — assinatura visual da série
+        # numeral de fundo — parte do visual do HUD
         cr.save()
         cr.select_font_face("Sans", cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD)
         cr.set_font_size(min(h * 0.52, 400))
@@ -246,7 +246,7 @@ class HudBackground(Gtk.DrawingArea):
 
 
 class Gauge(Gtk.DrawingArea):
-    """Medidor circular com ticks duros, arco vermelho e raios de ALL-OUT."""
+    """Medidor circular com ticks duros, arco vermelho e raios na conclusão."""
 
     def __init__(self) -> None:
         super().__init__(width_request=150, height_request=150)
@@ -355,8 +355,8 @@ class ActivityGraph(Gtk.DrawingArea):
                 cr.stroke()
 
 
-class RansomNoteBanner(Gtk.DrawingArea):
-    """Faixa 'ransom note': letra por letra, torta, às vezes invertida, com sombra dura."""
+class TitleBanner(Gtk.DrawingArea):
+    """Faixa de título: letra por letra, torta, às vezes invertida, com sombra dura."""
 
     def __init__(self) -> None:
         super().__init__(height_request=64, hexpand=True)
@@ -794,7 +794,7 @@ class SysupApp(Adw.Application):
             Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
 
-        self.window = Adw.ApplicationWindow(application=self, title="SYSUP // PHANTOM UPDATE")
+        self.window = Adw.ApplicationWindow(application=self, title="SYSUP // ATUALIZAÇÕES")
         self.window.add_css_class("sysup-window")
         self.window.set_default_size(1000, 870)
         self.window.set_size_request(680, 600)
@@ -813,7 +813,7 @@ class SysupApp(Adw.Application):
         header.set_show_end_title_buttons(False)
         view.add_top_bar(header)
         title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-        title_box.append(mono_label("SYSUP // PHANTOM UPDATE", "hud-stage-name"))
+        title_box.append(mono_label("SYSUP // ATUALIZAÇÕES", "hud-stage-name"))
         header.set_title_widget(title_box)
         self.clock = mono_label("", "hud-label")
         header.pack_end(self.clock)
@@ -830,7 +830,7 @@ class SysupApp(Adw.Application):
         # HERO
         hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hero.add_css_class("glass-card")
-        self.banner = RansomNoteBanner()
+        self.banner = TitleBanner()
         hero.append(self.banner)
 
         mid = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
@@ -1026,7 +1026,7 @@ class SysupApp(Adw.Application):
 
     def on_about(self, *_: Any) -> None:
         dialog = Adw.AboutDialog(
-            application_name="SYSUP // PHANTOM UPDATE",
+            application_name="SYSUP // ATUALIZAÇÕES",
             application_icon="software-update-available-symbolic",
             version=VERSION,
             developer_name="sysup",
@@ -1197,7 +1197,7 @@ class SysupApp(Adw.Application):
         banner_text = {
             "running": f"GO! // {(state.get('current_stage') or 'PACMAN').upper()}",
             "paused": "HOLD UP!",
-            "done": "ALL-OUT ATTACK!",
+            "done": "TUDO ATUALIZADO!",
             "cancelled": "ABORT MISSION!",
             "idle": "TAKE YOUR TIME",
         }.get(phase, "TAKE YOUR TIME")
