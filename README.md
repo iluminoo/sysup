@@ -13,6 +13,10 @@ document are in English.
 pacman  ▸  flatpak  ▸  yay (AUR)
 ```
 
+![sysup HUD after a completed run](docs/screenshot.png)
+
+*The HUD after a completed run, captured in demo mode.*
+
 ## Features
 
 - **Sequential pipeline** — system packages, then Flatpak apps, then AUR.
